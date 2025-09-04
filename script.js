@@ -17,10 +17,25 @@ setRandomColors();
 setInterval(setRandomColors, 2000);
 
 // Show loader for 3 seconds, then show content
-setTimeout(() => {
-  document.querySelector('.loader-container').style.display = 'none';
-  document.querySelectorAll('.item').forEach(el => el.style.opacity = '1');
-}, 3000);
+const images = Array.from(document.querySelectorAll('.item img'));
+let loadedCount = 0;
+
+function showContentWhenReady() {
+  loadedCount++;
+  if (loadedCount === images.length) {
+    document.querySelector('.loader-container').style.display = 'none';
+    document.querySelectorAll('.item').forEach(el => el.style.opacity = '1');
+  }
+}
+
+images.forEach(img => {
+  if (img.complete) {
+    showContentWhenReady();
+  } else {
+    img.addEventListener('load', showContentWhenReady);
+    img.addEventListener('error', showContentWhenReady); // In case of error, still proceed
+  }
+});
 
 
 // Allow for selection of image to trigger modal view
